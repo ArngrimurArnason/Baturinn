@@ -3,11 +3,12 @@ import "./app.css"
 
 export default function mobileapp() {
   return (
-    <>
-    <div className="background-image"></div>
-    <div className="text-content">
-      <h1 className="header">Coming soon</h1>
-    </div>
-    </>
+    <main className="app-page">
+      <section className="app-field">
+        <div className="container">
+          <h1 className="header">Coming soon</h1>
+        </div>
+      </section>
+    </main>
   );
 }

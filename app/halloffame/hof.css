@@ -1,120 +1,109 @@
-.background-image {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url('/background.png');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.10;
-  z-index: -1;
-}
-
-.header {
-  font-size: clamp(60px, 8vw, 100px);
-  margin-top: 3vh;
-}
+/* Hallmark · hall of fame: a ruled table. The leader's row prints big in the spot, the rest in ink */
 
 .halloffame-container {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: clamp(20px, 5vw, 40px);
+  padding-block: var(--space-2xl) var(--space-3xl);
+  max-width: 960px;
 }
 
-.halloffame-container h1 {
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 900;
-  margin-bottom: 4vh;
-  color: black;
-  text-align: center;
+.hof-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+.hof-note {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.hof-state {
+  border-top: var(--rule-bar) solid var(--color-ink);
+  padding-block: var(--space-xl);
+  font-size: var(--text-lg);
+  color: var(--color-muted);
 }
 
 .leaderboard {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule-bar) solid var(--color-ink);
 }
 
 .leaderboard-entry {
   display: grid;
-  grid-template-columns: clamp(40px, 5vw, 60px) 1fr auto auto;
-  gap: clamp(8px, 1.5vw, 20px);
-  padding: clamp(10px, 1.5vh, 20px);
-  align-items: center;
+  grid-template-columns: 56px minmax(0, 1fr) auto 112px;
+  gap: var(--space-md);
+  align-items: baseline;
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .rank {
-  font-size: clamp(24px, 3.5vw, 46px);
-  font-weight: 900;
-  color: #0099ff;
-  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .name {
-  font-size: clamp(16px, 2vw, 28px);
-  font-weight: 600;
-  margin-left: clamp(6px, 2vw, 30px);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
 }
 
 .rounds {
-  font-size: clamp(14px, 1.8vw, 28px);
-  color: #666;
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
   text-align: right;
-}
-
-.time {
-  font-size: clamp(12px, 1.4vw, 20px);
-  color: #666;
-  text-align: right;
-}
-
-.text-content {
-  text-align: center;
-  font-size: clamp(32px, 5vw, 60px);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  padding: 2vh 2.5vw;
-  width: 100%;
-  box-sizing: border-box;
-  background: white;
-}
-
-.navlinks {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: clamp(4px, 1.5vw, 24px);
-  align-items: center;
-  margin-left: auto;
-}
-
-.nav a {
-  font-size: clamp(16px, 2vw, 28px);
-  text-decoration: none;
-  padding: clamp(2px, 0.5vh, 8px) clamp(4px, 0.8vw, 16px);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 1vh 2vw;
-  font-size: clamp(12px, 1.5vw, 16px);
+.time {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 480px) {
-  .nav a {
-    font-size: 14px;
-    padding: 2px 4px;
+.leaderboard-entry--first {
+  padding-block: var(--space-lg);
+}
+
+.leaderboard-entry--first .rank {
+  font-size: var(--text-figure);
+  color: var(--color-accent);
+}
+
+.leaderboard-entry--first .name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-figure);
+  line-height: 1.08;
+}
+
+.leaderboard-entry--first .rounds {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+@media (max-width: 40rem) {
+  .halloffame-container {
+    padding-block: var(--space-xl) var(--space-2xl);
   }
-  .navlinks {
-    gap: 4px;
+  .leaderboard-entry {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    row-gap: var(--space-2xs);
+  }
+  .time {
+    grid-column: 2 / -1;
+    text-align: left;
   }
 }

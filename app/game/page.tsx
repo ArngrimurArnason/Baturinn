@@ -42,7 +42,7 @@ export default function Game() {
   // save player do database using state
   async function savePlayer(){
   if (!playerName.trim()) {
-    setModalMessage("Sláðu inn nafn!");
+    setModalMessage("Sláðu inn nafn");
     setShowModal(true);
     return;
   }
@@ -59,13 +59,10 @@ export default function Game() {
     .eq('name', playerName)
     .single()
 
-  console.log("Existing:", existing)
-  console.log("Current failedAttempts:", failedAttempts)
-
   if (existing && failedAttempts >= existing.rounds) {
     // Existing score is better, don't update
     setShowNameInput(false);
-    setModalMessage("Fyrri einkunn þín er betri! 🏆");
+    setModalMessage("Fyrri einkunn þín er betri");
     setShowModal(true);
     return;
   }
@@ -82,14 +79,14 @@ export default function Game() {
     ], { onConflict: 'name' })
 
   if (error) {
-    setModalMessage("Villa við skráningu, reyndu aftur!");
+    setModalMessage("Villa við skráningu, reyndu aftur");
     setShowModal(true);
   } else {
     setShowNameInput(false);
     setPlayerName("");
     setFailedAttempts(0);
     resetGame();
-    setModalMessage("Skráning tókst! 🎉");
+    setModalMessage("Skráning tókst");
     setShowModal(true);
   }
 }
@@ -107,7 +104,7 @@ export default function Game() {
   // handle the empty deck
   function checkDeckEmpty() {
   if (deck.length === 0) {
-    setModalMessage("Kláraðu drykkinn! 🍻");
+    setModalMessage("Kláraðu drykkinn");
     setShowModal(true);
     return true;
   }
@@ -115,7 +112,6 @@ export default function Game() {
 }
 
    function handleGuess(color) {
-    console.log(deck.length);
     if (checkDeckEmpty() || isAnimating) return;
   
     setIsAnimating(true); 
@@ -136,7 +132,7 @@ export default function Game() {
       if (isCorrect) {
         setCurrentRound(currentRound + 1);
       } else {
-        setModalMessage("Taktu sopa !🍺");
+        setModalMessage("Taktu sopa");
         setFailedAttempts(failedAttempts + 1);
         setShowModal(true);
         setCurrentRound(1);
@@ -171,7 +167,7 @@ export default function Game() {
       if(topValue > prevValue){
         setCurrentRound(currentRound + 1);
       } else {
-        setModalMessage("Taktu sopa !🍺");
+        setModalMessage("Taktu sopa");
         setFailedAttempts(failedAttempts + 1);
         setShowModal(true);
         setCurrentRound(1);
@@ -201,7 +197,7 @@ export default function Game() {
       if(minValue < prevValue){
         setCurrentRound(currentRound + 1);
       } else {
-        setModalMessage("Taktu sopa !🍺");
+        setModalMessage("Taktu sopa");
         setFailedAttempts(failedAttempts + 1);
         setShowModal(true);
         setCurrentRound(1);
@@ -235,7 +231,7 @@ export default function Game() {
       if(topValue > minValue && topValue < maxValue){
         setCurrentRound(currentRound + 1);
       } else {
-        setModalMessage("Taktu sopa !🍺");
+        setModalMessage("Taktu sopa");
         setFailedAttempts(failedAttempts + 1);
         setShowModal(true);
         setCurrentRound(1);
@@ -270,7 +266,7 @@ export default function Game() {
       if(topValue < minValue || topValue > maxValue){
         setCurrentRound(currentRound + 1);
       } else {
-        setModalMessage("Taktu sopa !🍺");
+        setModalMessage("Taktu sopa");
         setFailedAttempts(failedAttempts + 1);
         setShowModal(true);
         setCurrentRound(1);
@@ -293,7 +289,7 @@ export default function Game() {
     
     if(topCard.suit == suit){
       setTimeout(() => {
-        setModalMessage("Þú vannst! 🎉🏆");
+        setModalMessage("Þú vannst");
         setShowModal(true);
         setCurrentRound(1);
         setRevealedCards([]);
@@ -302,7 +298,7 @@ export default function Game() {
     }
     else{
       setTimeout(() => {
-        setModalMessage("Taktu sopa !🍺");
+        setModalMessage("Taktu sopa");
         setFailedAttempts(failedAttempts + 1);
         setShowModal(true);
         setCurrentRound(1);
@@ -314,89 +310,125 @@ export default function Game() {
 
 
   return (
-    <>
-    <div className="game-nav">
-      <a href="/">Baturinn</a>
-    </div>
-    <div className="game-container" >
-      <h1 className="header-game">Heppni eða tölfræðin ? </h1>
-      
+    <main className="game">
+    <header className="game-nav container">
+      <a href="/" className="wordmark">Baturinn</a>
+      <p className="sips" aria-live="polite">
+        <span className="sips__n">{failedAttempts}</span>
+        {failedAttempts === 1 ? " sopi" : " sopar"}
+      </p>
+    </header>
+
+    <div className="game-container container">
+      <h1 className="header-game">Heppni eða tölfræðin?</h1>
+
+      <ol className="rounds-track">
+        {ROUNDS.map((name, i) => (
+          <li
+            key={name}
+            className={i + 1 < currentRound ? "is-done" : i + 1 === currentRound ? "is-current" : ""}
+            aria-current={i + 1 === currentRound ? "step" : undefined}
+          >
+            <span className="rounds-track__n">{i + 1}</span>
+            {name}
+          </li>
+        ))}
+      </ol>
+
       <div className="card-container">
-      {/* Deck on top */}
+      {/* Deck */}
       <div className="cards-row">
         {deck.length > 0 ? (
-          <Card 
-            rank={deck[0].rank} 
-            suit={deck[0].suit} 
-            faceUp={true} 
+          <Card
+            rank={deck[0].rank}
+            suit={deck[0].suit}
+            faceUp={false}
           />
         ) : (
-          <Card faceUp={true} />
+          <Card faceUp={false} />
         )}
+        <p className="deck-count">{deck.length} spil eftir</p>
       </div>
 
-      {/* Revealed cards below */}
+      {/* Revealed cards, one well per round */}
       <div className="placeholder">
-        {revealedCards.map((card, index) => (
-          <Card 
-            key={card.id}
-            rank={card.rank}
-            suit={card.suit}
-            faceUp={card.faceUp}
-          />
-        ))}
+        {[0, 1, 2, 3].map((slot) => {
+          const card = revealedCards[slot];
+          return card ? (
+            <Card
+              key={card.id}
+              rank={card.rank}
+              suit={card.suit}
+              faceUp={card.faceUp}
+            />
+          ) : (
+            <div key={`slot-${slot}`} className="slot" aria-hidden="true">
+              <span>{slot + 1}</span>
+            </div>
+          );
+        })}
       </div>
-
+      </div>
 
       {/* Buttons */}
       {currentRound === 1 && (
         <div className="button-group">
-          <button onClick={() => handleGuess("red")} disabled={isAnimating}>Rauður</button>
-          <button onClick={() => handleGuess("black")} disabled={isAnimating}>Svartur</button>
+          <button className="choice choice--red" onClick={() => handleGuess("red")} disabled={isAnimating}>Rauður</button>
+          <button className="choice" onClick={() => handleGuess("black")} disabled={isAnimating}>Svartur</button>
         </div>
       )}
 
       {currentRound === 2 && (
         <div className="button-group">
-          <button onClick={() => handleHigherGuess()} disabled={isAnimating}>Hærra</button>
-          <button onClick={() => handleLowerGuess()} disabled={isAnimating}>Lægra</button>
+          <button className="choice" onClick={() => handleHigherGuess()} disabled={isAnimating}>Hærra</button>
+          <button className="choice" onClick={() => handleLowerGuess()} disabled={isAnimating}>Lægra</button>
         </div>
       )}
 
       {currentRound === 3 && (
         <div className="button-group">
-          <button onClick={() => handleInbetween()} disabled={isAnimating}>Milli</button>
-          <button onClick={() => handleOutside()} disabled={isAnimating}>Utan</button>
+          <button className="choice" onClick={() => handleInbetween()} disabled={isAnimating}>Milli</button>
+          <button className="choice" onClick={() => handleOutside()} disabled={isAnimating}>Utan</button>
         </div>
       )}
 
       {currentRound === 4 && (
-        <div className="button-group">
-          <button onClick={() => suitGuess("C")} disabled={isAnimating}>♣️</button>
-          <button onClick={() => suitGuess("S")} disabled={isAnimating}>♠️</button>
-          <button onClick={() => suitGuess("H")} disabled={isAnimating}>♥️ </button>
-          <button onClick={() => suitGuess("D")} disabled={isAnimating}>♦️</button>
+        <div className="button-group button-group--suits">
+          {SUITS.map((s) => (
+            <button
+              key={s.code}
+              className={`choice choice--suit${s.red ? " choice--red" : ""}`}
+              onClick={() => suitGuess(s.code)}
+              disabled={isAnimating}
+              aria-label={s.name}
+            >
+              <SuitIcon code={s.code} />
+              <span className="choice__label">{s.name}</span>
+            </button>
+          ))}
         </div>
       )}
-      </div>
     </div>
 
-
+    <div className="sea game-sea" aria-hidden="true">
+        <div className="sea__layer sea__layer--back" />
+        <div className="sea__layer" />
+      </div>
 
       {showModal && (
         <>
           {modalMessage.includes("vannst") ? (
             <div className="modal-overlay">
-              <div className="modal">
-                <p>{modalMessage}</p>
+              <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-msg">
+                <p id="modal-msg" className="modal__msg">{modalMessage}</p>
                 <div className="button-group">
-                  <button onClick={() => {
+                  <button className="btn" autoFocus onClick={() => {
                     setShowModal(false);
                     setShowNameInput(true);
                   }}>
                     Skráðu þig á hetjulistann
                   </button>
-                  <button onClick={resetGame}>
+                  <button className="btn btn--quiet" onClick={resetGame}>
                     Byrja aftur
                   </button>
                 </div>
@@ -404,9 +436,9 @@ export default function Game() {
             </div>
           ) : modalMessage.includes("betri") ||  modalMessage.includes("Kláraðu") ? (
             <div className="modal-overlay">
-              <div className="modal">
-                <p>{modalMessage}</p>
-                <button onClick={() => {
+              <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-msg">
+                <p id="modal-msg" className="modal__msg">{modalMessage}</p>
+                <button className="btn" autoFocus onClick={() => {
                   setShowModal(false);
                   resetGame();
                 }}>
@@ -416,9 +448,9 @@ export default function Game() {
             </div>
           ) : (
             <div className="modal-overlay">
-              <div className="modal">
-                <p>{modalMessage}</p>
-                <button onClick={() => setShowModal(false)}>
+              <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-msg">
+                <p id="modal-msg" className="modal__msg">{modalMessage}</p>
+                <button className="btn" autoFocus onClick={() => setShowModal(false)}>
                   Halda áfram
                 </button>
               </div>
@@ -430,27 +462,30 @@ export default function Game() {
     {/* Second modal - name input (separate!) */}
     {showNameInput && (
       <div className="modal-overlay">
-        <div className="modal">
-          <p>Sláðu inn nafnið þitt</p>
-          
-          <input 
+        <div className="modal" role="dialog" aria-modal="true" aria-labelledby="name-label">
+          <label id="name-label" htmlFor="player-name" className="modal__msg">Sláðu inn nafnið þitt</label>
+
+          <input
+            id="player-name"
             type="text"
             value={playerName}
             onChange={(e) => setPlayerName(e.target.value)}
             placeholder="Nafn"
             maxLength={20}
+            autoFocus
           />
           <small>{playerName.length}/20</small>
-          
+
           <div className="button-group">
-            <button 
+            <button
+              className="btn"
               onClick={savePlayer}
               disabled={!playerName.trim()}
             >
               Vista
             </button>
-            
-            <button onClick={() => {
+
+            <button className="btn btn--quiet" onClick={() => {
               setShowNameInput(false);
               setPlayerName("");
               resetGame();
@@ -461,8 +496,38 @@ export default function Game() {
         </div>
       </div>
     )}
-  
-    </>
+
+    </main>
   );
 }
 
+const ROUNDS = ["Svart eða rautt", "Hærra eða lægra", "Milli eða utan", "Sort"];
+
+const SUITS = [
+  { code: "C", name: "Lauf", red: false },
+  { code: "S", name: "Spaði", red: false },
+  { code: "H", name: "Hjarta", red: true },
+  { code: "D", name: "Tígull", red: true },
+];
+
+function SuitIcon({ code }) {
+  return (
+    <svg className="suit" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor">
+      {code === "H" && (
+        <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.8 1.3 5.3 3.2 1.5-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" />
+      )}
+      {code === "D" && <path d="M12 2l7.5 10L12 22 4.5 12z" />}
+      {code === "S" && (
+        <path d="M12 2s-8 6.2-8 11.2C4 16 6 18 8.4 18c1.3 0 2.5-.6 3.1-1.5-.3 2.2-1.3 3.7-2.8 4.5h6.6c-1.5-.8-2.5-2.3-2.8-4.5.6.9 1.8 1.5 3.1 1.5C18 18 20 16 20 13.2 20 8.2 12 2 12 2z" />
+      )}
+      {code === "C" && (
+        <>
+          <circle cx="12" cy="7" r="4.2" />
+          <circle cx="6.8" cy="13.4" r="4.2" />
+          <circle cx="17.2" cy="13.4" r="4.2" />
+          <path d="M10.9 13h2.2l1.6 9H9.3z" />
+        </>
+      )}
+    </svg>
+  );
+}

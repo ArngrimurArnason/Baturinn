@@ -1,146 +1,128 @@
-.footerOverlap {
-  margin-top: -5vh;
-  position: relative;
-  z-index: 2;
-}
-
-.homepage ~ footer,
-.homepage + footer {
-  position: relative;
-  z-index: 2;
-}
-
-body:has(.homepage) {
-  overflow: hidden;
-  height: 100vh;
-}
-
-.footer {
-  visibility: hidden;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  padding: 2vh 2.5vw;
-  background: white;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.navlinks {
-  display: flex;
-  gap: clamp(4px, 1.5vw, 24px);
-  align-items: center;
-  margin-left: auto;
-}
-
-.nav a {
-  color: black;
-  font-weight: 800;
-  font-size: clamp(16px, 2vw, 28px);
-  text-decoration: none;
-  padding: clamp(2px, 0.5vh, 8px) clamp(4px, 0.8vw, 16px);
-  border-radius: 4px;
-  transition: background 0.2s;
-  white-space: nowrap;
-}
-
-.nav a:hover {
-  color: #0099ff;
-}
-
-.header {
-  font-size: clamp(28px, 8vw, 100px);
-  font-weight: 900;
-  text-align: center;
-  margin: 2vh 4vw;
-}
-
-.header a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.subtitle {
-  font-size: clamp(1rem, 1.5vw, 1.5rem);
-  text-align: center;
-  margin: 0;
-  padding: 0 2vw;
-}
-
-.text-content {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2vh;
-  margin-top: -35vh; 
-  margin-bottom: 6vh;
-}
+/* Hallmark · home: the poster. Headline and action on the cream, the screen in the empty sky, the boat on the sea's highest crest */
 
 .homepage {
-  min-height: 100vh;
-  background: white;
+  --sea: clamp(140px, 26svh, 260px);
+  --boat: clamp(96px, 14vw, 200px);
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - 67px);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  overflow: clip;
+}
+
+.homepage .text-content {
   position: relative;
-  overflow: hidden;
+  z-index: var(--z-base);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-top: clamp(var(--space-xl), 9svh, var(--space-3xl));
+  padding-bottom: calc(var(--sea) + var(--space-xl));
+}
+
+.homepage .header {
+  max-width: 13ch;
+  font-size: var(--text-poster);
+  line-height: 1.08;
+  color: var(--color-ink);
+}
+
+.homepage .header a {
+  text-decoration: none;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.homepage .header a:hover {
+  color: var(--color-accent-deep);
+}
+
+.homepage .header a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  transition: none;
+}
+
+.homepage .subtitle {
+  max-width: 34ch;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.homepage .btn {
+  margin-top: var(--space-xs);
+}
+
+/* The screen: vermilion dots, solid at the top right corner and gone before they reach the headline */
+.homepage__sky {
+  position: absolute;
+  inset: 0 0 auto 56%;
+  height: 64%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.halftone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(var(--color-dot) var(--halftone-dot), transparent calc(var(--halftone-dot) + 0.5px)) 0 0 / var(--halftone-size) var(--halftone-size);
+  -webkit-mask: radial-gradient(circle at 100% 0, var(--color-ink) 0%, transparent 70%);
+  mask: radial-gradient(circle at 100% 0, var(--color-ink) 0%, transparent 70%);
 }
 
 .wave-container {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 52vh;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%230099ff' fill-opacity='1' d='M0,192L12.6,170.7C25.3,149,51,107,76,106.7C101.1,107,126,149,152,165.3C176.8,181,202,171,227,176C252.6,181,278,203,303,213.3C328.4,224,354,224,379,224C404.2,224,429,224,455,218.7C480,213,505,203,531,208C555.8,213,581,235,606,229.3C631.6,224,657,192,682,192C707.4,192,733,224,758,202.7C783.2,181,808,107,834,80C858.9,53,884,75,909,117.3C934.7,160,960,224,985,234.7C1010.5,245,1036,203,1061,192C1086.3,181,1112,203,1137,224C1162.1,245,1187,267,1213,234.7C1237.9,203,1263,117,1288,112C1313.7,107,1339,181,1364,192C1389.5,203,1415,149,1427,122.7L1440,96L1440,320L1427.4,320C1414.7,320,1389,320,1364,320C1338.9,320,1314,320,1288,320C1263.2,320,1238,320,1213,320C1187.4,320,1162,320,1137,320C1111.6,320,1086,320,1061,320C1035.8,320,1011,320,985,320C960,320,935,320,909,320C884.2,320,859,320,834,320C808.4,320,783,320,758,320C732.6,320,707,320,682,320C656.8,320,632,320,606,320C581.1,320,556,320,531,320C505.3,320,480,320,455,320C429.5,320,404,320,379,320C353.7,320,328,320,303,320C277.9,320,253,320,227,320C202.1,320,177,320,152,320C126.3,320,101,320,76,320C50.5,320,25,320,13,320L0,320Z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: bottom;
-  z-index: 0;
+  inset: auto 0 0 0;
+  height: var(--sea);
+  z-index: var(--z-base);
 }
 
+/* The waves roll under the boat, so it rides the average waterline (about 40% down the sea) and bobs */
 .boat-link {
   position: absolute;
-  bottom: 18vh;
-  left: 48%;
-  transform: translateX(-50%);
-  z-index: 2;
-  margin-top: 0;
+  z-index: var(--z-raised);
+  left: calc(57.9% - var(--boat) / 2);
+  bottom: calc(var(--sea) * 0.6 - var(--boat) * 0.12);
+  width: var(--boat);
+  border-radius: var(--radius-input);
+  transition: transform var(--dur-short) var(--ease-out);
 }
 
 .boat-link img {
-  width: clamp(60px, 5vw, 100px);
-}
-
-.homepage > .wave-container {
-  position: absolute;
-  z-index: 0;
-}
-
-.wave-footer{
-  position: relative;
   width: 100%;
-  visibility: visible;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 1vh 2vw;
-  font-size: clamp(12px, 1.5vw, 16px);
+  animation: boat-bob 4.2s var(--ease-in-out) infinite;
+  transform-origin: 50% 90%;
 }
 
-@media (max-width: 480px) {
-  .nav a {
-    font-size: 14px;
-    padding: 2px 4px;
+@keyframes boat-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(8px) rotate(3deg); }
+}
+
+.boat-link:hover {
+  transform: translateY(-6px) rotate(-3deg);
+}
+
+.boat-link:active {
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.boat-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  transition: none;
+}
+
+@media (max-width: 40rem) {
+  .homepage {
+    --sea: clamp(96px, 18svh, 150px);
+    min-height: calc(100svh - 67px);
   }
-  .header {
-    font-size: clamp(32px, 9vw, 60px);
-  }
-  .navlinks {
-    gap: 4px;
+  .homepage__sky {
+    display: none;
   }
 }

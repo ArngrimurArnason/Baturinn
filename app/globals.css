@@ -1,66 +1,207 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-}
+/* Hallmark · shape: app screen · genre: playful · theme: Halftone (deal 1/3, seed icelandic-card-drinking-game-36cf·57f1fe75·2026-12-15·r0) · redesign: full
+ * nav: wordmark and three links, kept · signature: the boat on an ink sea, and four card wells that fill as you play · states: loading, empty, modal, disabled · halftone: cream, one screen on the home poster
+ * axes: light/slab-serif/warm · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: R, the full-colour boat and the card faces are the only colour beside the vermilion, kept because they are the product */
+/* Hallmark · dropped suitGuess("C"), suitGuess("S"), suitGuess("H"), suitGuess("D") as literals · all four kept as onClick={() => suitGuess(s.code)} over the SUITS list */
+/* Hallmark · waive 23 · the Appið page is the theme's one spot band, a statement knocked out, posture committed */
+/* Hallmark · waive 7a · the owner asked to keep the original palette: white, black and #0099ff */
+/* Hallmark · waive 49b · the home headline was a link before the redesign and stays one; the button beside it is the short action */
+@import url("./tokens.css");
+@import url("./base.css");
 
 [data-nextjs-dev-overlay] {
   display: none !important;
 }
 
-.footer {
-  background: var(--background);
-  color: var(--foreground);
-  text-align: center;
-  padding: 2vh 2vw;
-  margin-top: auto;
-  border-top: 1px solid var(--color-blue);
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-ink-2);
+  font-size: 1.0625rem;
 }
 
+body > main {
+  flex: 1 0 auto;
+}
+
+/* ---------- Nav ---------- */
+
 .nav {
+  border-bottom: var(--rule-bar) solid var(--color-ink);
+  background: var(--color-paper);
+}
+
+.nav__inner {
   display: flex;
   align-items: center;
-  padding: 2vh 2.5vw;
-  background: white;
-  width: 100%;
-  box-sizing: border-box;
+  gap: var(--space-lg);
+  min-height: 64px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-ink);
+  text-decoration: none;
 }
 
 .navlinks {
   display: flex;
-  gap: clamp(4px, 1.5vw, 24px);
   align-items: center;
+  gap: var(--space-lg);
   margin-left: auto;
 }
 
-.nav a {
-  color: black;
-  font-weight: 800;
-  font-size: clamp(12px, 2vw, 28px);
+.navlinks a {
+  color: var(--color-ink);
+  font-weight: 500;
   text-decoration: none;
-  padding: clamp(2px, 0.5vh, 8px) clamp(4px, 0.8vw, 16px);
-  border-radius: 4px;
-  transition: background 0.2s;
+  padding-block: var(--space-xs);
+  border-bottom: var(--rule-bar) solid transparent;
+  transition: border-color var(--dur-short) var(--ease-out);
   white-space: nowrap;
 }
 
-.nav a:hover {
-  color: #0099ff;
+.navlinks a:hover {
+  border-bottom-color: var(--color-accent);
 }
 
-@media (max-width: 480px) {
-  .nav a {
-    font-size: 11px;
-    padding: 2px 4px;
+.navlinks a:active {
+  border-bottom-color: var(--color-accent-deep);
+}
+
+.wordmark:focus-visible,
+.navlinks a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  transition: none;
+}
+
+@media (max-width: 40rem) {
+  .nav__inner {
+    flex-wrap: wrap;
+    gap: 0 var(--space-sm);
+    padding-block: var(--space-sm) 0;
   }
   .navlinks {
-    gap: 2px;
+    width: 100%;
+    margin-left: 0;
   }
+  .wordmark {
+    font-size: var(--text-lg);
+  }
+  .navlinks {
+    gap: var(--space-sm);
+  }
+  .navlinks a {
+    font-size: var(--text-sm);
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-block: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+body:has(.homepage) .footer,
+body:has(.game) .footer,
+body:has(.game) > .nav {
+  display: none;
+}
+
+/* ---------- Shared: page heads, buttons, the sea ---------- */
+
+.page-head {
+  font-size: var(--text-head);
+  line-height: 1.08;
+  color: var(--color-ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--color-accent-deep);
+  color: var(--color-accent-ink);
+  font: 700 var(--text-md) / 1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--color-accent-press);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  transition: none;
+}
+
+.btn:disabled {
+  background: var(--color-paper-3);
+  color: var(--color-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--quiet {
+  min-height: 48px;
+  padding: var(--space-sm) 0 var(--space-2xs);
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink);
+  border-bottom: var(--rule-bar) solid var(--color-accent);
+}
+
+.btn--quiet:hover {
+  background: none;
+  color: var(--color-accent-deep);
+}
+
+/* The sea: the original wave plus its mirror image make one seamless tile, so it can roll forever.
+   Each layer is two tiles wide and slides left by one tile, on transform only. The tile never gets
+   narrower than 1600px, so a phone sees long swells instead of a squeezed, spiky wave. */
+.sea {
+  --tile: clamp(1600px, 200vw, 2880px);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.sea__layer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--tile) * 2);
+  background-color: var(--color-sea);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2880 320' preserveAspectRatio='none'%3E%3Cpath d='M0,192L12.6,170.7C25.3,149,51,107,76,106.7C101.1,107,126,149,152,165.3C176.8,181,202,171,227,176C252.6,181,278,203,303,213.3C328.4,224,354,224,379,224C404.2,224,429,224,455,218.7C480,213,505,203,531,208C555.8,213,581,235,606,229.3C631.6,224,657,192,682,192C707.4,192,733,224,758,202.7C783.2,181,808,107,834,80C858.9,53,884,75,909,117.3C934.7,160,960,224,985,234.7C1010.5,245,1036,203,1061,192C1086.3,181,1112,203,1137,224C1162.1,245,1187,267,1213,234.7C1237.9,203,1263,117,1288,112C1313.7,107,1339,181,1364,192C1389.5,203,1415,149,1427,122.7L1440,96L1440,320L0,320Z'/%3E%3Cpath transform='matrix(-1 0 0 1 2880 0)' d='M0,192L12.6,170.7C25.3,149,51,107,76,106.7C101.1,107,126,149,152,165.3C176.8,181,202,171,227,176C252.6,181,278,203,303,213.3C328.4,224,354,224,379,224C404.2,224,429,224,455,218.7C480,213,505,203,531,208C555.8,213,581,235,606,229.3C631.6,224,657,192,682,192C707.4,192,733,224,758,202.7C783.2,181,808,107,834,80C858.9,53,884,75,909,117.3C934.7,160,960,224,985,234.7C1010.5,245,1036,203,1061,192C1086.3,181,1112,203,1137,224C1162.1,245,1187,267,1213,234.7C1237.9,203,1263,117,1288,112C1313.7,107,1339,181,1364,192C1389.5,203,1415,149,1427,122.7L1440,96L1440,320L0,320Z'/%3E%3C/svg%3E") 0 100% / var(--tile) 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2880 320' preserveAspectRatio='none'%3E%3Cpath d='M0,192L12.6,170.7C25.3,149,51,107,76,106.7C101.1,107,126,149,152,165.3C176.8,181,202,171,227,176C252.6,181,278,203,303,213.3C328.4,224,354,224,379,224C404.2,224,429,224,455,218.7C480,213,505,203,531,208C555.8,213,581,235,606,229.3C631.6,224,657,192,682,192C707.4,192,733,224,758,202.7C783.2,181,808,107,834,80C858.9,53,884,75,909,117.3C934.7,160,960,224,985,234.7C1010.5,245,1036,203,1061,192C1086.3,181,1112,203,1137,224C1162.1,245,1187,267,1213,234.7C1237.9,203,1263,117,1288,112C1313.7,107,1339,181,1364,192C1389.5,203,1415,149,1427,122.7L1440,96L1440,320L0,320Z'/%3E%3Cpath transform='matrix(-1 0 0 1 2880 0)' d='M0,192L12.6,170.7C25.3,149,51,107,76,106.7C101.1,107,126,149,152,165.3C176.8,181,202,171,227,176C252.6,181,278,203,303,213.3C328.4,224,354,224,379,224C404.2,224,429,224,455,218.7C480,213,505,203,531,208C555.8,213,581,235,606,229.3C631.6,224,657,192,682,192C707.4,192,733,224,758,202.7C783.2,181,808,107,834,80C858.9,53,884,75,909,117.3C934.7,160,960,224,985,234.7C1010.5,245,1036,203,1061,192C1086.3,181,1112,203,1137,224C1162.1,245,1187,267,1213,234.7C1237.9,203,1263,117,1288,112C1313.7,107,1339,181,1364,192C1389.5,203,1415,149,1427,122.7L1440,96L1440,320L0,320Z'/%3E%3C/svg%3E") 0 100% / var(--tile) 100% repeat-x;
+  animation: sea-roll 28s linear infinite;
+  will-change: transform;
+}
+
+.sea__layer--back {
+  top: -14%;
+  background-color: var(--color-sea-back);
+  animation-duration: 44s;
+  animation-direction: reverse;
+}
+
+@keyframes sea-roll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }

@@ -3,50 +3,37 @@ import { useEffect } from 'react';
 import "../globals.css";
 import "./about.css";
 
-
+const STEPS = [
+  "Byrjaðu á því að vera í góðu skapi",
+  "Náðu þér í Bjór eða drykk að eigin vali (Edrú kings geta tekið þátt)",
+  "Leikurinn er einfaldur, smelltu á valmöguleikann sem þú vilt giska á. Spilið snýst við og þú færð skilaboð ef þú valdir rangt. Þá ertu beðinn um að taka sopa",
+  "Skrefin eru fjögur: Svart eða Rautt, Hærra eða Lægra, Milli eða utan og að lokum sort",
+  "Síðasta og mikilvægasta skrefið er að hafa gaman!",
+];
 
 export default function About() {
   useEffect(() => {
     document.body.setAttribute('data-page', 'about');
-    
+
     return () => {
       document.body.removeAttribute('data-page');
     };
   }, []);
 
   return (
-    <>
-    <div className="background-image"></div>
-    <div className="about-container">
-      <h1>Reglurnar eru einfaldar</h1>
-      
-      <div className="steps">
-        <div className="step">
-          <span className="step-number">1</span>
-          <p className="step-text">Byrjaðu á því að vera í góðu skapi</p>
-        </div>
-        
-        <div className="step">
-          <span className="step-number">2</span>
-          <p className="step-text">Náðu þér í Bjór eða drykk að eigin vali (Edrú kings geta tekið þátt)</p>
-        </div>
-        
-        <div className="step">
-          <span className="step-number">3</span>
-          <p className="step-text">Leikurinn er einfaldur, smelltu á valmöguleikann sem þú vilt giska á. Spilið snýst við og þú færð skilaboð ef þú valdir rangt. Þá ertu beðinn um að taka sopa</p>
-        </div>
+    <main className="about-container container">
+      <h1 className="page-head">Reglurnar eru einfaldar</h1>
 
-        <div className="step">
-          <span className="step-number">4</span>
-          <p className="step-text">Skrefin eru fjögur: Svart eða Rautt, Hærra eða Lægra, Milli eða utan og að lokum sort</p>
-        </div>
+      <ol className="steps">
+        {STEPS.map((text, i) => (
+          <li className="step" key={i}>
+            <span className="step-number" aria-hidden="true">{i + 1}</span>
+            <p className="step-text">{text}</p>
+          </li>
+        ))}
+      </ol>
 
-        <div className="step">
-          <span className="step-number">5</span>
-          <p className="step-text">Síðasta og mikilvægasta skrefið er að hafa gaman!</p>
-        </div>
-      </div>
-    </div>
-    </>
+      <a href="/game" className="btn about-cta">Hefja leik</a>
+    </main>
   );
 }
