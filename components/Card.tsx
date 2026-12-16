@@ -1,14 +1,21 @@
+const SUIT_NAMES: Record<string, string> = {
+  S: "spaði",
+  H: "hjarta",
+  D: "tígull",
+  C: "lauf",
+};
 
+export default function Card({
+  rank = "",
+  suit = "",
+  faceUp,
+}: {
+  rank?: string;
+  suit?: string;
+  faceUp: boolean;
+}) {
+  const imagePath = faceUp ? `/cards/${rank}${suit}.png` : `/cards/BACK.png`;
+  const label = faceUp ? `${SUIT_NAMES[suit] ?? suit} ${rank}` : "Spil á hvolfi";
 
-export default function Card({ rank = '', suit = '', faceUp }){
-    let imagePath;
-  
-    if (faceUp) {
-        imagePath = `/cards/${rank}${suit}.png`;
-    } else {
-        imagePath = `/cards/BACK.png`;
-    }
-    return(
-        <img className="card" src={imagePath} alt="card"/>
-    )
+  return <img className="card" src={imagePath} alt={label} width={185} height={283} />;
 }
