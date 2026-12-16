@@ -81,12 +81,13 @@
   z-index: var(--z-base);
 }
 
-/* The waves roll under the boat, so it rides the average waterline (about 40% down the sea) and bobs */
+/* The boat rides the front wave: BoatOnSea.tsx reads the wave's height under the hull each frame and
+   moves the image. Without script it waits at the average waterline. */
 .boat-link {
   position: absolute;
   z-index: var(--z-raised);
   left: calc(57.9% - var(--boat) / 2);
-  bottom: calc(var(--sea) * 0.6 - var(--boat) * 0.12);
+  bottom: 0;
   width: var(--boat);
   border-radius: var(--radius-input);
   transition: transform var(--dur-short) var(--ease-out);
@@ -94,13 +95,9 @@
 
 .boat-link img {
   width: 100%;
-  animation: boat-bob 4.2s var(--ease-in-out) infinite;
-  transform-origin: 50% 90%;
-}
-
-@keyframes boat-bob {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(8px) rotate(3deg); }
+  transform: translateY(calc(var(--boat) * 0.14 - var(--sea) * 0.6));
+  transform-origin: 50% 88%;
+  will-change: transform;
 }
 
 .boat-link:hover {
@@ -112,9 +109,13 @@
 }
 
 .boat-link:focus-visible {
+  outline: none;
+}
+
+.boat-link:focus-visible img {
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
-  transition: none;
+  border-radius: var(--radius-input);
 }
 
 @media (max-width: 40rem) {

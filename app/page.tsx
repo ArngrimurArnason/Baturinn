@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./pagemodules.css";
+import BoatOnSea from "../components/BoatOnSea";
 
 export default function Home() {
   return (
@@ -12,13 +13,7 @@ export default function Home() {
         <p className="subtitle">Skemmtilegasta drykkjuspil landsins, ef þú þorir</p>
         <a href="/game" className="btn">Hefja leik</a>
       </div>
-      <div className="wave-container sea" aria-hidden="true">
-        <div className="sea__layer sea__layer--back" />
-        <div className="sea__layer" />
-      </div>
-      <a href="/game" className="boat-link" aria-label="Hefja leik">
-        <img src="/sailing-boat.png" alt="" width={512} height={512} />
-      </a>
+      <BoatOnSea />
     </main>
   );
 }
